@@ -1,0 +1,52 @@
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      background-color: #1e293b;
+    }
+    #game-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      cursor: none;
+    }
+    /* UI表示時はカーソルを戻す */
+    #game-container.show-cursor {
+      cursor: default;
+    }
+    canvas#gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .pop-in {
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .float-anim {
+      animation: floatY 2.4s ease-in-out infinite;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    .fever-pulse {
+      animation: feverPulse 0.6s infinite alternate;
+    }
+    @keyframes feverPulse {
+      from { transform: scale(1); text-shadow: 0 0 8px rgba(250, 204, 21, 0.8); }
+      to { transform: scale(1.08); text-shadow: 0 0 20px rgba(239, 68, 68, 1); }
+    }
